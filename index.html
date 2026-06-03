@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐄🐃 FARM AI v4.5 FIXED</title>
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --bg2: #141414;
+    --bg3: #161616;
+    --bg4: #181818;
+    --border: #222;
+    --border2: #333;
+    --text: #dedede;
+    --text2: #aaa;
+    --text3: #777;
+    --text4: #555;
+    --green: #00bb66;
+    --green-dark: #005522;
+    --green-bright: #00ff99;
+    --orange: #ff9900;
+    --red: #ff3333;
+    --red-dark: #550000;
+    --blue: #33aaff;
+    --yellow: #ffcc00;
+    --purple: #aa44ff;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    min-height: 100vh;
+    padding: 6px;
+  }
+
+  /* ─── TABS ─── */
+  .tab-bar {
+    display: flex;
+    gap: 2px;
+    background: var(--bg);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    background: var(--bg3);
+    color: var(--text3);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px 7px 0 0;
+    font-size: 13px;
+    font-weight: bold;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .tab-btn.active { background: var(--green); color: #000; }
+  .tab-btn:hover:not(.active) { background: #1e1e1e; color: var(--text); }
+  .tab-content { display: none !important; padding: 10px 6px 6px; }
+  .tab-content.active { display: block !important; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    background: var(--bg4);
+    border: 1.5px solid var(--border2);
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ccc;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .btn:hover { border-color: var(--green); color: var(--green); }
+  .btn:active { background: #002211; }
+  .btn:disabled { color: #444; border-color: #222; cursor: not-allowed; }
+  .btn-green  { background: var(--green-dark); border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-orange { background: #442200; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-red    { background: #440000; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-blue   { background: #003355; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-teal   { background: #003344; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-purple { background: #440033; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-dark2  { background: #002233; border: none; color: white; border-radius: 9px; padding: 9px 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); }
+  .btn-save   { background: #006600; border: none; color: white; border-radius: 9px; padding: 12px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: var(--font); width: 100%; }
+  .btn:hover, .btn-green:hover, .btn-orange:hover, .btn-red:hover, .btn-blue:hover, .btn-teal:hover, .btn-purple:hover, .btn-dark2:hover { opacity: .85; }
+
+  /* ─── GROUPBOX ─── */
+  .grp {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px 12px;
+    margin-top: 12px;
+    position: relative;
+  }
+  .grp-title {
+    position: absolute;
+    top: -11px;
+    left: 10px;
+    background: var(--bg);
+    padding: 0 4px;
+    color: var(--green);
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  /* ─── CARD LABELS ─── */
+  .card {
+    background: var(--bg2);
+    border-radius: 9px;
+    padding: 12px;
+    border: 1px solid #1e1e1e;
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--green);
+  }
+  .card.orange { color: var(--orange); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap {
+    background: #1a1a1a;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    height: 22px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--green);
+    border-radius: 5px;
+    transition: width .4s, background .3s;
+    width: 0%;
+  }
+
+  /* ─── SPINBOX ─── */
+  .spn {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 4px 6px;
+    color: #ddd;
+    font-family: var(--font);
+    font-size: 13px;
+    width: 100px;
+  }
+
+  /* ─── CHECKBOX ─── */
+  .chk-row { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+  .chk-row input[type=checkbox] { display: none; }
+  .chk-box {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 2px solid #444; background: var(--bg2);
+    display: inline-block; flex-shrink: 0;
+    transition: background .15s, border-color .15s;
+  }
+  .chk-row input:checked + .chk-box { background: var(--green); border-color: var(--green); }
+
+  /* ─── SECTION LABEL ─── */
+  .sec-lbl { color: #888; font-size: 12px; font-weight: bold; }
+
+  /* ─── SEPARATOR ─── */
+  .sep-v { width: 1px; background: var(--border); align-self: stretch; margin: 0 8px; }
+  .sep-h { height: 1px; background: var(--border); margin: 8px 0; }
+
+  /* ─── SELECT / TIME ─── */
+  select, input[type=time], input[type=number] {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 4px 6px;
+    color: #ddd;
+    font-family: var(--font);
+    font-size: 13px;
+  }
+
+  /* ──────────────────────────────────────────
+     TAB 1: MONITOR
+  ────────────────────────────────────────── */
+  #tab-monitor { display: flex; gap: 10px; align-items: flex-start; }
+
+  .cam-wrap {
+    width: 1020px; height: 760px; flex-shrink: 0;
+    background: black;
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: #333; font-size: 14px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .cam-wrap.alarm { animation: blink-border .4s infinite; }
+  @keyframes blink-border {
+    0%,100% { border-color: var(--red); }
+    50% { border-color: #000; }
+  }
+  .cam-placeholder { text-align: center; color: #2a2a2a; font-size: 13px; }
+
+  .monitor-right { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .mode-lbl { font-size: 17px; font-weight: bold; color: var(--green); padding: 6px 0; }
+
+  /* ──────────────────────────────────────────
+     TAB 2: CONTROL
+  ────────────────────────────────────────── */
+  #tab-control { display: flex; flex-direction: column; gap: 10px; }
+
+  .ctrl-grid { display: grid; gap: 10px; }
+  .servo-grid { display: grid; grid-template-columns: auto 1px auto; gap: 10px; align-items: start; }
+  .servo-col { display: flex; flex-direction: column; gap: 8px; }
+  .servo-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .feed-grid { display: grid; grid-template-columns: auto auto auto auto 1px auto auto auto; gap: 10px; align-items: center; }
+  .env-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .env-grid { display: grid; grid-template-columns: auto auto auto auto; gap: 8px; align-items: center; }
+
+  /* ──────────────────────────────────────────
+     TAB 3: SCHEDULE
+  ────────────────────────────────────────── */
+  #tab-schedule { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; padding: 14px; }
+  .sched-left, .sched-right { display: flex; flex-direction: column; gap: 18px; }
+
+  .env-sched-row {
+    background: #111;
+    border-radius: 7px;
+    padding: 6px 8px;
+    display: grid;
+    grid-template-columns: 180px 70px 110px 110px 1fr;
+    align-items: center;
+    gap: 6px;
+  }
+  .env-sched-hdr {
+    display: grid;
+    grid-template-columns: 180px 70px 110px 110px 1fr;
+    gap: 6px;
+    padding: 0 8px 4px;
+  }
+  .env-sched-hdr span { color: #888; font-size: 11px; font-weight: bold; }
+
+  .scroll-rows { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .scroll-rows::-webkit-scrollbar { width: 6px; }
+  .scroll-rows::-webkit-scrollbar-track { background: #111; border-radius: 3px; }
+  .scroll-rows::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+  .interval-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 2px 0;
+  }
+
+  /* ─── PUMP BUTTON ACTIVE ─── */
+  .pump-active {
+    background: #005522 !important;
+    border: 1.5px solid var(--green-bright) !important;
+    color: white !important;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: #1a1a1a; border: 1px solid var(--green);
+    border-radius: 9px; padding: 12px 20px;
+    color: var(--text); font-size: 13px;
+    z-index: 9999; opacity: 0;
+    transition: opacity .3s;
+    max-width: 320px;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ─── RESPONSIVE adjustments ─── */
+  @media (max-width: 1400px) {
+    .cam-wrap { width: 700px; height: 520px; }
+    #tab-schedule { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('monitor',this)">📷  GIÁM SÁT</button>
+  <button class="tab-btn" onclick="switchTab('control',this)">🎛️  ĐIỀU KHIỂN</button>
+  <button class="tab-btn" onclick="switchTab('schedule',this)">📅  LỊCH TỰ ĐỘNG</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB 1: MONITOR
+══════════════════════════════════════ -->
+<div class="tab-content active" id="tab-monitor">
+  <div style="display:flex;gap:10px;align-items:flex-start;">
+
+    <!-- Camera -->
+    <div class="cam-wrap" id="camWrap">
+      <div class="cam-placeholder">
+        <div style="font-size:48px;margin-bottom:12px;">📷</div>
+        <div style="color:#333;">Chưa kết nối camera</div>
+        <div style="color:#222;font-size:11px;margin-top:6px;">CAMERA_ID: 2</div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="monitor-right">
+      <div class="mode-lbl" id="modeLbl">MODE : IN</div>
+
+      <div class="card" id="lblIC">🐄 IN  Bò : 0</div>
+      <div class="card" id="lblIB">🐃 IN  Trâu : 0</div>
+      <div class="card orange" id="lblOC">🐄 OUT Bò : 0</div>
+      <div class="card orange" id="lblOB">🐃 OUT Trâu : 0</div>
+
+      <div style="height:8px;"></div>
+
+      <!-- DHT11 -->
+      <div class="grp" style="margin-top:4px;">
+        <div class="grp-title">🌡️  Nhiệt độ &amp; Độ ẩm (DHT11 — PIN 35)</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;">
+          <div id="lblTemp" style="font-size:20px;font-weight:bold;color:#ff7733;background:#141414;border-radius:9px;padding:10px 16px;border:1px solid #1e1e1e;">--.-°C</div>
+          <div id="lblHumi" style="font-size:20px;font-weight:bold;color:#33aaff;background:#141414;border-radius:9px;padding:10px 16px;border:1px solid #1e1e1e;">--.-%</div>
+          <div id="lblDhtStatus" style="color:#555;font-size:11px;">⏳ Đang đọc...</div>
+        </div>
+      </div>
+
+      <div style="height:8px;"></div>
+
+      <!-- Gas -->
+      <div class="grp">
+        <div class="grp-title">☁️  Khí Gas</div>
+        <div style="padding-top:6px;display:flex;flex-direction:column;gap:6px;">
+          <div id="gasValLbl" style="font-size:13px;font-weight:bold;">ADC: 0  |  0%</div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="gasBar"></div>
+          </div>
+          <div id="gasAlarmLbl" style="font-size:13px;font-weight:bold;color:var(--green);">✅ Bình thường</div>
+        </div>
+      </div>
+
+      <div style="height:10px;"></div>
+
+      <button class="btn-green btn" style="background:#005522;border:none;color:white;" onclick="setMode('IN')">▶ MODE IN</button>
+      <div style="height:5px;"></div>
+      <button class="btn-orange btn" style="background:#774400;border:none;color:white;" onclick="setMode('OUT')">▶ MODE OUT</button>
+      <div style="height:10px;"></div>
+      <button class="btn" onclick="saveData()">💾 LƯU</button>
+      <div style="height:5px;"></div>
+      <button class="btn" onclick="resetData()">🔄 RESET</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB 2: CONTROL
+══════════════════════════════════════ -->
+<div class="tab-content" id="tab-control">
+
+  <!-- Servo Group -->
+  <div class="grp">
+    <div class="grp-title">🚪 Servo Cửa</div>
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;padding-top:6px;">
+
+      <!-- Servo 1 -->
+      <div>
+        <div class="sec-lbl" style="margin-bottom:8px;">Servo 1 — Cửa chính (PIN 13)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-green btn" style="background:#004422;border:none;color:white;" onclick="doorCmd('cow')">🐄 Mở chuồng Bò</button>
+          <button class="btn-orange btn" style="background:#442200;border:none;color:white;" onclick="doorCmd('buffalo')">🐃 Mở chuồng Trâu</button>
+          <button class="btn-red btn" style="background:#440000;border:none;color:white;" onclick="doorCmd('close')">🔒 Đóng cả 2</button>
+        </div>
+        <div id="lblDoor" style="color:#aaa;padding:4px;margin-top:4px;">Trạng thái: 🔒 Đóng cả 2</div>
+      </div>
+
+      <div class="sep-v"></div>
+
+      <!-- Servo 2 -->
+      <div>
+        <div class="sec-lbl" style="margin-bottom:8px;">Servo 2 — Cổng phân loại (PIN 14)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-blue btn" style="background:#003355;border:none;color:white;" onclick="gateCmd(true)">🔓 Mở cổng (cho vào)</button>
+          <button class="btn-purple btn" style="background:#440033;border:none;color:white;" onclick="gateCmd(false)">🔒 Đóng cổng (chặn)</button>
+        </div>
+        <div id="lblGate" style="color:#aaa;padding:4px;margin-top:4px;">Cổng: 🔒 Chặn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feed Group -->
+  <div class="grp">
+    <div class="grp-title">🌾 Cho ăn thủ công (Xi lanh + Băng tải)</div>
+    <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:0;padding-top:8px;align-items:start;">
+
+      <!-- CỘT TRÁI: Bò + Trâu -->
+      <div style="display:flex;flex-direction:column;gap:8px;padding-right:16px;">
+        <div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;">
+          <span class="sec-lbl" style="white-space:nowrap;">🐄 Chuồng Bò</span>
+          <select class="spn" id="spnCow" style="width:100%;">
+            <option>1 lần</option><option>2 lần</option><option>3 lần</option><option>4 lần</option>
+            <option>5 lần</option><option>6 lần</option><option>7 lần</option><option>8 lần</option>
+          </select>
+          <button style="background:#004422;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;" onclick="feedN('cow')">▶ Cho ăn N lần</button>
+          <button style="background:#223300;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;" onclick="fbCmd('feed_cow')">1️⃣ Kích 1 lần</button>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;">
+          <span class="sec-lbl" style="white-space:nowrap;">🐃 Chuồng Trâu</span>
+          <select class="spn" id="spnBuf" style="width:100%;">
+            <option>1 lần</option><option>2 lần</option><option>3 lần</option><option>4 lần</option>
+            <option>5 lần</option><option>6 lần</option><option>7 lần</option><option>8 lần</option>
+          </select>
+          <button style="background:#442200;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;" onclick="feedN('buffalo')">▶ Cho ăn N lần</button>
+          <button style="background:#332200;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;white-space:nowrap;" onclick="fbCmd('feed_buffalo')">1️⃣ Kích 1 lần</button>
+        </div>
+      </div>
+
+      <!-- SEPARATOR -->
+      <div style="background:#222;width:1px;align-self:stretch;margin:0 12px;"></div>
+
+      <!-- CỘT PHẢI: Auto + Bơm -->
+      <div style="display:grid;grid-template-columns:auto auto auto 1fr auto;gap:8px;align-items:center;padding-left:4px;">
+        <!-- Hàng 1 -->
+        <span class="sec-lbl">🤖 Auto</span>
+        <span id="lblAuto" style="color:#ff4444;font-weight:bold;font-size:13px;">⛔ TẮT</span>
+        <span class="sec-lbl">💧 Bơm</span>
+        <span></span>
+        <button class="btn" id="btnP1" onclick="togglePump('pump1')" style="white-space:nowrap;">💧 P1 OFF</button>
+        <!-- Hàng 2 -->
+        <button style="background:#005522;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;" onclick="autoOn()">▶ BẬT</button>
+        <button style="background:#550000;border:none;color:white;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:bold;cursor:pointer;" onclick="autoOff()">⏹ TẮT</button>
+        <span></span>
+        <span></span>
+        <button class="btn" id="btnP2" onclick="togglePump('pump2')" style="white-space:nowrap;">💧 P2 OFF</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Env Row -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+
+    <!-- Chuồng Bò -->
+    <div class="grp">
+      <div class="grp-title">🐄 Chuồng Bò — Môi trường</div>
+      <div style="display:grid;grid-template-columns:auto auto auto auto;gap:8px;align-items:center;padding-top:6px;">
+        <span>🌀 Quạt</span>
+        <button class="btn-teal btn" style="background:#003344;border:none;color:white;" onclick="fanCmd(1,true)">BẬT</button>
+        <button class="btn btn" style="background:#220011;border:none;color:white;" onclick="fanCmd(1,false)">TẮT</button>
+        <span id="lblF1" style="color:#666;">⚫ Tắt</span>
+
+        <span>💡 Đèn</span>
+        <button class="btn btn" style="background:#333300;border:none;color:white;" onclick="lightCmd(1,true)">BẬT</button>
+        <button class="btn btn" style="background:#221100;border:none;color:white;" onclick="lightCmd(1,false)">TẮT</button>
+        <span id="lblL1" style="color:#666;">⚫ Tắt</span>
+
+        <label class="chk-row" style="grid-column:span 2;">
+          <input type="checkbox" id="chkF1Auto" checked>
+          <span class="chk-box"></span>Quạt auto (PIR CB3)
+        </label>
+        <label class="chk-row" style="grid-column:span 2;">
+          <input type="checkbox" id="chkL1Auto" checked>
+          <span class="chk-box"></span>Đèn auto (PIR CB3)
+        </label>
+
+        <button class="btn-dark2 btn" style="grid-column:span 4;background:#002233;border:none;color:white;" onclick="saveAuto(1)">💾 Lưu auto CB1</button>
+      </div>
+    </div>
+
+    <!-- Chuồng Trâu -->
+    <div class="grp">
+      <div class="grp-title">🐃 Chuồng Trâu — Môi trường</div>
+      <div style="display:grid;grid-template-columns:auto auto auto auto;gap:8px;align-items:center;padding-top:6px;">
+        <span>🌀 Quạt</span>
+        <button class="btn-teal btn" style="background:#003344;border:none;color:white;" onclick="fanCmd(2,true)">BẬT</button>
+        <button class="btn btn" style="background:#220011;border:none;color:white;" onclick="fanCmd(2,false)">TẮT</button>
+        <span id="lblF2" style="color:#666;">⚫ Tắt</span>
+
+        <span>💡 Đèn</span>
+        <button class="btn btn" style="background:#333300;border:none;color:white;" onclick="lightCmd(2,true)">BẬT</button>
+        <button class="btn btn" style="background:#221100;border:none;color:white;" onclick="lightCmd(2,false)">TẮT</button>
+        <span id="lblL2" style="color:#666;">⚫ Tắt</span>
+
+        <label class="chk-row" style="grid-column:span 2;">
+          <input type="checkbox" id="chkF2Auto" checked>
+          <span class="chk-box"></span>Quạt auto (PIR CB4)
+        </label>
+        <label class="chk-row" style="grid-column:span 2;">
+          <input type="checkbox" id="chkL2Auto" checked>
+          <span class="chk-box"></span>Đèn auto (PIR CB4)
+        </label>
+
+        <button class="btn-dark2 btn" style="grid-column:span 4;background:#002233;border:none;color:white;" onclick="saveAuto(2)">💾 Lưu auto CB2</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB 3: SCHEDULE
+══════════════════════════════════════ -->
+<div class="tab-content" id="tab-schedule">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:14px;">
+
+    <!-- ─── CỘT TRÁI ─── -->
+    <div style="display:flex;flex-direction:column;gap:18px;">
+
+      <!-- Belt Time Panel -->
+      <div class="grp">
+        <div class="grp-title">⚙️  Thời gian băng tải — thay cảm biến vị trí</div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;">
+          <span>Băng tải chạy trong:</span>
+          <input class="spn" type="number" id="spnBeltMs" value="4000" min="500" max="30000" step="500" style="width:120px;">
+          <span style="color:#555;font-size:11px;"> ms</span>
+          <button class="btn" onclick="saveBeltTime()">💾 Lưu &amp; gửi ESP32</button>
+          <span style="color:#555;font-size:11px;">Tăng nếu thức ăn chưa đến máng, giảm nếu băng tải chạy quá dài</span>
+        </div>
+      </div>
+
+      <!-- Env Schedule Panel -->
+      <div class="grp">
+        <div class="grp-title">⏰ Lịch Quạt &amp; Đèn theo khung giờ (lặp lại hàng ngày)</div>
+        <div style="padding-top:8px;">
+
+          <!-- Header -->
+          <div class="env-sched-hdr">
+            <span>Thiết bị</span>
+            <span>Bật/Tắt</span>
+            <span>Giờ BẮT ĐẦU</span>
+            <span>Giờ KẾT THÚC</span>
+            <span></span>
+          </div>
+
+          <!-- fan1 -->
+          <div class="env-sched-row">
+            <span style="color:#003344;font-weight:bold;">🌀 Quạt Bò   (Fan 1)</span>
+            <label class="chk-row"><input type="checkbox" id="envFan1Chk"><span class="chk-box"></span></label>
+            <input type="time" id="envFan1Start" value="06:00">
+            <input type="time" id="envFan1End" value="18:00">
+            <span></span>
+          </div>
+          <div style="height:4px;"></div>
+          <!-- fan2 -->
+          <div class="env-sched-row">
+            <span style="color:#003322;font-weight:bold;">🌀 Quạt Trâu (Fan 2)</span>
+            <label class="chk-row"><input type="checkbox" id="envFan2Chk"><span class="chk-box"></span></label>
+            <input type="time" id="envFan2Start" value="06:00">
+            <input type="time" id="envFan2End" value="18:00">
+            <span></span>
+          </div>
+          <div style="height:4px;"></div>
+          <!-- light1 -->
+          <div class="env-sched-row">
+            <span style="color:#555500;font-weight:bold;">💡 Đèn Bò   (Light 1)</span>
+            <label class="chk-row"><input type="checkbox" id="envLight1Chk"><span class="chk-box"></span></label>
+            <input type="time" id="envLight1Start" value="06:00">
+            <input type="time" id="envLight1End" value="18:00">
+            <span></span>
+          </div>
+          <div style="height:4px;"></div>
+          <!-- light2 -->
+          <div class="env-sched-row">
+            <span style="color:#553300;font-weight:bold;">💡 Đèn Trâu (Light 2)</span>
+            <label class="chk-row"><input type="checkbox" id="envLight2Chk"><span class="chk-box"></span></label>
+            <input type="time" id="envLight2Start" value="06:00">
+            <input type="time" id="envLight2End" value="18:00">
+            <span></span>
+          </div>
+
+          <div style="height:8px;"></div>
+          <button class="btn-save" onclick="saveEnvSchedule()">💾 Lưu toàn bộ lịch Quạt &amp; Đèn → ESP32</button>
+          <div style="margin-top:6px;color:#555;font-size:11px;">
+            ℹ️  Mỗi thiết bị hoạt động trong 1 khung giờ mỗi ngày. Bỏ tick = tắt lịch, thiết bị chỉ chạy theo cảm biến PIR.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── CỘT PHẢI ─── -->
+    <div style="display:flex;flex-direction:column;gap:18px;">
+
+      <!-- Lịch Bò -->
+      <div class="grp">
+        <div class="grp-title" style="color:#00bb66;">🐄 Lịch cho Bò ăn</div>
+        <div style="padding-top:8px;" id="schedCow">
+          <!-- generated by JS -->
+        </div>
+        <button class="btn" style="background:#005522;border:none;color:white;width:100%;margin-top:10px;padding:11px;" onclick="pushSchedule('cow')">📤 Gửi lịch Bò lên ESP32</button>
+      </div>
+
+      <!-- Lịch Trâu -->
+      <div class="grp">
+        <div class="grp-title" style="color:#ffaa44;">🐃 Lịch cho Trâu ăn</div>
+        <div style="padding-top:8px;" id="schedBuf">
+          <!-- generated by JS -->
+        </div>
+        <button class="btn" style="background:#553300;border:none;color:white;width:100%;margin-top:10px;padding:11px;" onclick="pushSchedule('buffalo')">📤 Gửi lịch Trâu lên ESP32</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+const DB_URL = "https://xulyanhxin-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+// ─── STATE ───
+const state = {
+  mode: "IN",
+  counts_in:  { cow: 0, buffalo: 0 },
+  counts_out: { cow: 0, buffalo: 0 },
+  pumps: { pump1: false, pump2: false },
+  fan1: false, fan2: false,
+  lgt1: false, lgt2: false,
+  auto: false,
+  doorSt: "closed",
+  gateSt: false,
+  gasCache: { value: 0, pct: 0, alarm: false },
+  gasLastUpdate: 0,
+  blinkOn: false,
+  blinkTimer: null
+};
+
+// ─── FIREBASE ───
+function fbPut(path, data) {
+  fetch(`${DB_URL}/${path}.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  }).catch(e => console.log('[FB]', e));
+}
+
+function fbGet(path, cb) {
+  fetch(`${DB_URL}/${path}.json`)
+    .then(r => r.json())
+    .then(cb)
+    .catch(e => console.log('[FB get]', e));
+}
+
+function fbCmd(label) {
+  fbPut('commands/action', label);
+  console.log('[CMD]', label);
+  showToast(`Lệnh: ${label}`);
+}
+
+// ─── TAB SWITCH ───
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── TOAST ───
+function showToast(msg, duration=2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ─── MODE ───
+function setMode(m) {
+  state.mode = m;
+  const lbl = document.getElementById('modeLbl');
+  lbl.textContent = `MODE : ${m}`;
+  lbl.style.color = m === 'IN' ? '#00bb66' : '#ff9900';
+  showToast(`Chế độ: ${m}`);
+}
+
+// ─── COUNTS ───
+function updCounts() {
+  const ci = state.counts_in, co = state.counts_out;
+  document.getElementById('lblIC').textContent = `🐄 IN  Bò : ${ci.cow}`;
+  document.getElementById('lblIB').textContent = `🐃 IN  Trâu : ${ci.buffalo}`;
+  document.getElementById('lblOC').textContent = `🐄 OUT Bò : ${co.cow}`;
+  document.getElementById('lblOB').textContent = `🐃 OUT Trâu : ${co.buffalo}`;
+}
+
+function saveData() {
+  const ci = state.counts_in, co = state.counts_out;
+  const data = {
+    timestamp: new Date().toISOString(),
+    counts_in: ci, counts_out: co
+  };
+  fbPut('history/latest', data);
+  showToast(`✅ Đã lưu lên Firebase!\n${new Date().toLocaleTimeString('vi-VN')}`, 3000);
+}
+
+function resetData() {
+  if (!confirm('Reset toàn bộ dữ liệu?')) return;
+  state.counts_in  = { cow: 0, buffalo: 0 };
+  state.counts_out = { cow: 0, buffalo: 0 };
+  updCounts();
+  showToast('🔄 Đã reset dữ liệu');
+}
+
+// ─── DOOR ───
+function doorCmd(target) {
+  fbCmd(`door_${target}`);
+  state.doorSt = target;
+  const labels = { cow: '🐄 Chuồng Bò mở', buffalo: '🐃 Chuồng Trâu mở', close: '🔒 Đóng cả 2' };
+  const colors = { cow: '#00bb66', buffalo: '#ffaa00', close: '#ff4444' };
+  const lbl = document.getElementById('lblDoor');
+  lbl.textContent = `Trạng thái: ${labels[target]}`;
+  lbl.style.color = colors[target];
+}
+
+// ─── GATE ───
+function gateCmd(open) {
+  fbCmd(open ? 'gate_open' : 'gate_close');
+  state.gateSt = open;
+  const lbl = document.getElementById('lblGate');
+  lbl.textContent = `Cổng: ${open ? '🔓 Mở' : '🔒 Chặn'}`;
+  lbl.style.color = open ? '#00bb66' : '#ff4444';
+}
+
+// ─── FAN ───
+function fanCmd(ch, on) {
+  fbCmd(`fan${ch}_${on ? 'on' : 'off'}`);
+  const lbl = document.getElementById(`lblF${ch}`);
+  lbl.textContent = on ? '🟢 Bật' : '⚫ Tắt';
+  lbl.style.color = on ? '#00bb66' : '#666';
+  if (ch === 1) state.fan1 = on; else state.fan2 = on;
+}
+
+// ─── LIGHT ───
+function lightCmd(ch, on) {
+  fbCmd(`light${ch}_${on ? 'on' : 'off'}`);
+  const lbl = document.getElementById(`lblL${ch}`);
+  lbl.textContent = on ? '🟡 Bật' : '⚫ Tắt';
+  lbl.style.color = on ? '#ffcc00' : '#666';
+  if (ch === 1) state.lgt1 = on; else state.lgt2 = on;
+}
+
+// ─── SAVE AUTO ───
+function saveAuto(ch) {
+  let patch = {};
+  if (ch === 1) {
+    patch = {
+      fan1Auto:   document.getElementById('chkF1Auto').checked,
+      light1Auto: document.getElementById('chkL1Auto').checked
+    };
+  } else {
+    patch = {
+      fan2Auto:   document.getElementById('chkF2Auto').checked,
+      light2Auto: document.getElementById('chkL2Auto').checked
+    };
+  }
+  fbGet('settings', d => {
+    const updated = Object.assign(d || {}, patch);
+    fbPut('settings', updated);
+    fbCmd('reload_settings');
+    showToast(`✅ Đã lưu auto CB${ch}`);
+  });
+}
+
+// ─── PUMP ───
+function togglePump(p) {
+  state.pumps[p] = !state.pumps[p];
+  const on = state.pumps[p];
+  const num = p.slice(-1);
+  const btn = document.getElementById(`btnP${num}`);
+  btn.textContent = `${on ? '🟢' : '💧'} P${num} ${on ? 'ON' : 'OFF'}`;
+  if (on) {
+    btn.style.background = '#005522';
+    btn.style.border = '1.5px solid #00ff99';
+    btn.style.color = 'white';
+  } else {
+    btn.style.background = '#181818';
+    btn.style.border = '1.5px solid #333';
+    btn.style.color = '#ccc';
+  }
+  fbCmd(`pump${num}_${on ? 'on' : 'off'}`);
+}
+
+// ─── AUTO ───
+function autoOn() {
+  state.auto = true;
+  fbCmd('auto_on');
+  const lbl = document.getElementById('lblAuto');
+  lbl.textContent = '✅ CHẠY';
+  lbl.style.color = '#00bb66';
+}
+function autoOff() {
+  state.auto = false;
+  fbCmd('auto_off');
+  const lbl = document.getElementById('lblAuto');
+  lbl.textContent = '⛔ TẮT';
+  lbl.style.color = '#ff4444';
+}
+
+// ─── FEED ───
+function feedN(animal) {
+  const sel = animal === 'cow'
+    ? document.getElementById('spnCow')
+    : document.getElementById('spnBuf');
+  const n = sel.value ? parseInt(sel.value) : 1;
+  fbCmd(`feed_${animal === 'cow' ? 'cow' : 'buf'}_${n}`);
+}
+
+// ─── GAS ───
+function updateGasUI(val, pct, alarm) {
+  document.getElementById('gasValLbl').textContent = `ADC: ${val}  |  ${pct}%`;
+  const bar = document.getElementById('gasBar');
+  bar.style.width = `${(val / 4095) * 100}%`;
+
+  let barColor;
+  if (pct < 30) barColor = '#00bb66';
+  else if (pct < 60) barColor = '#ffaa00';
+  else barColor = '#ff3333';
+  bar.style.background = barColor;
+
+  const alarmLbl = document.getElementById('gasAlarmLbl');
+  const camWrap  = document.getElementById('camWrap');
+
+  if (alarm) {
+    alarmLbl.textContent = '⚠️  CẢNH BÁO! Nồng độ khí gas cao!';
+    alarmLbl.style.color = '#ff3333';
+    if (!state.blinkTimer) {
+      state.blinkTimer = setInterval(() => {
+        state.blinkOn = !state.blinkOn;
+        camWrap.style.borderColor = state.blinkOn ? '#ff3333' : '#000';
+      }, 400);
+    }
+  } else {
+    alarmLbl.textContent = '✅ Bình thường';
+    alarmLbl.style.color = '#00bb66';
+    if (state.blinkTimer) {
+      clearInterval(state.blinkTimer);
+      state.blinkTimer = null;
+      camWrap.style.borderColor = '#00bb66';
+    }
+  }
+}
+
+function pollGas() {
+  fbGet('sensors/gas', d => {
+    if (d && typeof d === 'object') {
+      const val   = parseInt(d.value || 0);
+      const pct   = parseInt(d.pct   || 0);
+      const alarm = Boolean(d.alarm);
+      state.gasCache = { value: val, pct, alarm };
+      state.gasLastUpdate = Date.now();
+      updateGasUI(val, pct, alarm);
+    }
+  });
+}
+
+// ─── DHT ───
+function updateDhtUI(temp, humi, valid) {
+  if (!valid) {
+    document.getElementById('lblDhtStatus').textContent = '❌ Lỗi cảm biến DHT11';
+    document.getElementById('lblDhtStatus').style.color = '#ff3333';
+    return;
+  }
+
+  const tEl = document.getElementById('lblTemp');
+  const hEl = document.getElementById('lblHumi');
+
+  tEl.textContent = `${parseFloat(temp).toFixed(1)}°C`;
+  hEl.textContent = `${parseFloat(humi).toFixed(1)}%`;
+
+  let tColor;
+  if (temp < 25) tColor = '#33aaff';
+  else if (temp < 35) tColor = '#ff7733';
+  else tColor = '#ff2222';
+  tEl.style.color = tColor;
+
+  let hColor;
+  if (humi < 40) hColor = '#ffaa00';
+  else if (humi < 70) hColor = '#33aaff';
+  else hColor = '#aa44ff';
+  hEl.style.color = hColor;
+
+  const now = new Date();
+  const t = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')}`;
+  document.getElementById('lblDhtStatus').textContent = `✅ Cập nhật: ${t}`;
+  document.getElementById('lblDhtStatus').style.color = '#555';
+}
+
+function pollDht() {
+  fbGet('sensors/dht', d => {
+    if (d && typeof d === 'object') {
+      updateDhtUI(d.temperature || 0, d.humidity || 0, d.valid !== false);
+    }
+  });
+}
+
+// ─── BELT TIME ───
+function saveBeltTime() {
+  const ms = parseInt(document.getElementById('spnBeltMs').value);
+  fbGet('settings', d => {
+    const data = Object.assign(d || {}, { beltTimeMs: ms });
+    fbPut('settings', data);
+    fbCmd('reload_settings');
+    showToast(`✅ Băng tải sẽ chạy ${ms}ms (${(ms/1000).toFixed(1)}s)\nESP32 sẽ tự reload.`, 4000);
+  });
+}
+
+// ─── ENV SCHEDULE ───
+function saveEnvSchedule() {
+  const keys = ['fan1','fan2','light1','light2'];
+  const data = {};
+  const summary = [];
+  keys.forEach(k => {
+    const capK = k.charAt(0).toUpperCase() + k.slice(1);
+    const chk  = document.getElementById(`env${capK}Chk`).checked;
+    const [sh, sm] = document.getElementById(`env${capK}Start`).value.split(':');
+    const [eh, em] = document.getElementById(`env${capK}End`).value.split(':');
+    data[k] = { enabled: chk, startH: +sh, startM: +sm, endH: +eh, endM: +em };
+    if (chk) summary.push(`${k}: ${sh}:${sm} → ${eh}:${em}`);
+  });
+  fbPut('settings/envSchedule', data);
+  fbCmd('reload_settings');
+  const msg = summary.length ? summary.join('\n') : 'Không có thiết bị nào được lên lịch.';
+  showToast(`✅ Đã lưu lịch Quạt & Đèn\n${msg}\nESP32 sẽ tự động thực hiện theo lịch.`, 5000);
+}
+
+// ─── SCHEDULE PANEL (Bò / Trâu) ───
+function buildSchedPanel(animal) {
+  const id  = animal === 'cow' ? 'schedCow' : 'schedBuf';
+  const wrap = document.getElementById(id);
+
+  function rebuild() {
+    const count = parseInt(wrap.querySelector('.spn-count').value);
+    const rowsWrap = wrap.querySelector('.rows-wrap');
+    rowsWrap.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const row = document.createElement('div');
+      row.className = 'interval-row';
+      row.innerHTML = `<span style="color:#888;min-width:80px;">Lần ${i+1} — chờ</span>
+        <input class="spn" type="number" value="5" min="0" max="9999" style="width:100px;">
+        <span style="color:#555;font-size:11px;"> giây</span>`;
+      rowsWrap.appendChild(row);
+    }
+  }
+
+  wrap.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <span>Số lần cho ăn:</span>
+      <input class="spn spn-count" type="number" value="3" min="1" max="8" style="width:80px;">
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <span>💧 Bơm nước sau khi ăn (giây):</span>
+      <input class="spn spn-water" type="number" value="10" min="1" max="300" style="width:80px;">
+      <span style="color:#555;font-size:11px;"> giây</span>
+    </div>
+    <div class="sep-h"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+      <label class="chk-row chk-repeat" style="font-weight:bold;">
+        <input type="checkbox" checked>
+        <span class="chk-box"></span>🔄 Lặp lại toàn bộ chu trình
+      </label>
+      <span>Sau mỗi:</span>
+      <input class="spn spn-repeat" type="number" value="60" min="1" max="1440" style="width:80px;">
+      <span style="color:#555;font-size:11px;"> phút</span>
+    </div>
+    <div style="margin-bottom:6px;">
+      <label class="chk-row chk-sequential" style="font-weight:bold;color:#00bbff;">
+        <input type="checkbox" checked>
+        <span class="chk-box"></span>📋 Chạy tuần tự: Trâu → Bò
+      </label>
+    </div>
+    <div class="sep-h"></div>
+    <div style="color:#888;margin-bottom:6px;">⏱ Thời gian chờ giữa các lần cho ăn:</div>
+    <div class="scroll-rows rows-wrap"></div>
+  `;
+
+  wrap.querySelector('.spn-count').addEventListener('change', rebuild);
+  rebuild();
+}
+
+function pushSchedule(animal) {
+  const id   = animal === 'cow' ? 'schedCow' : 'schedBuf';
+  const wrap = document.getElementById(id);
+  const count = parseInt(wrap.querySelector('.spn-count').value);
+  const water = parseInt(wrap.querySelector('.spn-water').value);
+  const repeatEnabled = wrap.querySelector('.chk-repeat input').checked;
+  const repeatInterval = parseInt(wrap.querySelector('.spn-repeat').value);
+  const sequential = wrap.querySelector('.chk-sequential input').checked;
+  const intervals = Array.from(wrap.querySelectorAll('.rows-wrap input[type=number]'))
+    .map(el => parseInt(el.value));
+
+  const data = { feedCount: count, waterDuration: water, intervals, repeatEnabled, repeatInterval };
+
+  fbGet('settings', d => {
+    const updated = Object.assign(d || {}, { [animal]: data, sequentialMode: sequential, repeatEnabled, repeatInterval });
+    fbPut('settings', updated);
+    fbCmd('reload_settings');
+    const name = animal === 'cow' ? 'Bò' : 'Trâu';
+    const repeatText = repeatEnabled ? `\n🔄 Lặp lại sau: ${repeatInterval} phút` : '\nKhông lặp lại';
+    const seqText = sequential ? '\n📋 Tuần tự: Trâu → Bò' : '\nChạy song song';
+    showToast(`✅ Đã gửi lịch ${name}: ${count} lần cho ăn${repeatText}${seqText}\nBơm nước: ${water} giây`, 5000);
+  });
+}
+
+// ─── POLLING TIMERS ───
+setInterval(pollGas, 2000);
+setInterval(pollDht, 5000);
+// Fallback gas cache every 5s
+setInterval(() => {
+  if (state.gasCache && state.gasLastUpdate > 0) {
+    updateGasUI(state.gasCache.value, state.gasCache.pct, state.gasCache.alarm);
+  }
+}, 5000);
+
+// ─── INIT ───
+buildSchedPanel('cow');
+buildSchedPanel('buffalo');
+updCounts();
+
+// Initial poll
+pollGas();
+pollDht();
+</script>
+</body>
+</html>
